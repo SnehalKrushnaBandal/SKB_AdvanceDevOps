@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Validation Example</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f8f8f8;
+        padding: 40px;
+      }
+      .form-container {
+        background: #fff;
+        padding: 20px;
+        max-width: 400px;
+        margin: auto;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      h2 {
+        text-align: center;
+      }
+      .student-info {
+        margin-bottom: 15px;
+        font-size: 0.95em;
+        line-height: 1.5;
+      }
+      label {
+        display: block;
+        margin-top: 10px;
+      }
+      input {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        box-sizing: border-box;
+      }
+      .error {
+        color: red;
+        font-size: 0.9em;
+      }
+      button {
+        margin-top: 15px;
+        padding: 10px;
+        width: 100%;
+        background: #28a745;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #218838;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <div class="student-info">
+        <strong>Name:</strong> Snehal Krushna Bandal <br />
+        <strong>Class:</strong> TE1 <br />
+        <strong>Roll No.:</strong> 73
+      </div>
+      <h2>Registration Form</h2>
+      <form id="myForm">
+        <label for="name">Name:</label>
+        <input type="text" id="name" />
+        <div class="error" id="nameError"></div>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" />
+        <div class="error" id="emailError"></div>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" />
+        <div class="error" id="passwordError"></div>
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+
+    <script>
+      document.getElementById("myForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        document.getElementById("nameError").textContent = "";
+        document.getElementById("emailError").textContent = "";
+        document.getElementById("passwordError").textContent = "";
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value.trim();
+        let isValid = true;
+
+        if (name === "") {
+          document.getElementById("nameError").textContent = "Name is required.";
+          isValid = false;
+        }
+        if (!email.match(/^\S+@\S+\.\S+$/)) {
+          document.getElementById("emailError").textContent = "Enter a valid email.";
+          isValid = false;
+        }
+        if (password.length < 6) {
+          document.getElementById("passwordError").textContent =
+            "Password must be at least 6 characters.";
+          isValid = false;
+        }
+        if (isValid) {
+          alert("Form submitted successfully!");
+          document.getElementById("myForm").reset();
+        }
+      });
+    </script>
+  </body>
+</html>
